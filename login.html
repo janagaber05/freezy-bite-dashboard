@@ -280,6 +280,18 @@
             }
         }
         
+        // Get custom permissions from managed users
+        function getCustomPermissions(email) {
+            const managedUsers = JSON.parse(localStorage.getItem('freezyBiteUsers'));
+            if (managedUsers) {
+                const managedUser = managedUsers.find(u => u.email.toLowerCase() === email.toLowerCase());
+                if (managedUser && managedUser.access) {
+                    return managedUser.access;
+                }
+            }
+            return null;
+        }
+        
         // Handle regular login
         function handleLogin(event) {
             event.preventDefault();
@@ -299,8 +311,15 @@
                 // Show success message
                 document.getElementById('successMessage').classList.add('show');
                 
+                // Create user data with custom permissions if available
+                const userData = { ...user.userData };
+                const customAccess = getCustomPermissions(email);
+                if (customAccess) {
+                    userData.access = customAccess;
+                }
+                
                 // Store user data
-                localStorage.setItem('freezyBiteCurrentUser', JSON.stringify(user.userData));
+                localStorage.setItem('freezyBiteCurrentUser', JSON.stringify(userData));
                 localStorage.setItem('freezyBiteLoggedIn', 'true');
                 
                 if (rememberMe) {
@@ -348,7 +367,13 @@
         function loginDemo() {
             if (!selectedDemo) return;
             
-            const user = demoUsers[selectedDemo];
+            const user = { ...demoUsers[selectedDemo] };
+            
+            // Check for custom permissions
+            const customAccess = getCustomPermissions(user.email);
+            if (customAccess) {
+                user.access = customAccess;
+            }
             
             // Store user in localStorage
             localStorage.setItem('freezyBiteCurrentUser', JSON.stringify(user));

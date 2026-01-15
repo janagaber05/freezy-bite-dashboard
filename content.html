@@ -816,6 +816,9 @@
                 <button class="content-tab" onclick="switchContentTab('heroes')">
                     <i class="fas fa-image"></i> Hero Images <span class="tab-count" id="heroCount">0</span>
                 </button>
+                <button class="content-tab" onclick="switchContentTab('contact')">
+                    <i class="fas fa-address-card"></i> Contact Page
+                </button>
             </div>
             
             <!-- Testimonials Section -->
@@ -919,6 +922,169 @@
                     </div>
                 </div>
                 <div class="hero-grid" id="heroesGrid"></div>
+            </div>
+            
+            <!-- Contact Page Section -->
+            <div class="content-section" id="contactSection">
+                <div class="data-card" style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3 style="margin-bottom: 0.25rem;"><i class="fas fa-address-card" style="color: var(--primary); margin-right: 0.5rem;"></i>Contact Page Content</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">Edit the main message, contact information, and social links displayed on your Contact Us page.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveContactContent()">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Main Message Section -->
+                <div class="settings-grid" style="margin-bottom: 1.5rem;">
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <h3 class="settings-card-title">
+                                <i class="fas fa-comment-alt"></i>
+                                Main Message
+                            </h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Section Title</label>
+                            <input type="text" class="form-input" id="contactMainTitle" placeholder="e.g., Main Message">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Main Description</label>
+                            <textarea class="form-input" id="contactMainDescription" rows="4" placeholder="Enter the main welcome message for your contact page..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <h3 class="settings-card-title">
+                                <i class="fas fa-heading"></i>
+                                Ways to Reach Us
+                            </h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Section Title</label>
+                            <input type="text" class="form-input" id="contactReachTitle" placeholder="e.g., Ways to Reach Us">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Details Section -->
+                <div class="settings-grid" style="margin-bottom: 1.5rem;">
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <h3 class="settings-card-title">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Visit Us
+                            </h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Label</label>
+                            <input type="text" class="form-input" id="contactVisitLabel" placeholder="e.g., Visit Us">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-input" id="contactAddress" placeholder="e.g., Candy HQ, Cairo, Egypt">
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <h3 class="settings-card-title">
+                                <i class="fas fa-phone-alt"></i>
+                                Call or WhatsApp
+                            </h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Label</label>
+                            <input type="text" class="form-input" id="contactPhoneLabel" placeholder="e.g., Call or WhatsApp">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="text" class="form-input" id="contactPhone" placeholder="e.g., +20 109 019 6133">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-grid" style="margin-bottom: 1.5rem;">
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <h3 class="settings-card-title">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Label</label>
+                            <input type="text" class="form-input" id="contactEmailLabel" placeholder="e.g., Email">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" id="contactEmail" placeholder="e.g., hello@FreezyBite.com">
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <h3 class="settings-card-title">
+                                <i class="fas fa-share-alt"></i>
+                                Follow Us
+                            </h3>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Label</label>
+                            <input type="text" class="form-input" id="contactSocialLabel" placeholder="e.g., Follow Us">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Social Media Description</label>
+                            <input type="text" class="form-input" id="contactSocialDescription" placeholder="e.g., Snack updates, flavor drops, and behind-the-scenes fun!">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social Links Section -->
+                <div class="data-card" style="margin-bottom: 1.5rem;">
+                    <div class="data-card-header">
+                        <h3 class="data-card-title"><i class="fas fa-link" style="color: var(--primary); margin-right: 0.5rem;"></i>Social Media Links</h3>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <div class="settings-grid">
+                            <div class="form-group">
+                                <label class="form-label"><i class="fab fa-tiktok" style="color: #000; margin-right: 0.5rem;"></i>TikTok URL</label>
+                                <input type="url" class="form-input" id="contactTiktok" placeholder="https://tiktok.com/@freezybite">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label"><i class="fab fa-instagram" style="color: #E4405F; margin-right: 0.5rem;"></i>Instagram URL</label>
+                                <input type="url" class="form-input" id="contactInstagram" placeholder="https://instagram.com/freezybite">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label"><i class="fab fa-facebook" style="color: #1877F2; margin-right: 0.5rem;"></i>Facebook URL</label>
+                                <input type="url" class="form-input" id="contactFacebook" placeholder="https://facebook.com/freezybite">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label"><i class="fab fa-whatsapp" style="color: #25D366; margin-right: 0.5rem;"></i>WhatsApp Link</label>
+                                <input type="url" class="form-input" id="contactWhatsapp" placeholder="https://wa.me/201090196133">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Preview Card -->
+                <div class="data-card" style="margin-top: 1.5rem;">
+                    <div class="data-card-header">
+                        <h3 class="data-card-title"><i class="fas fa-eye" style="color: var(--success); margin-right: 0.5rem;"></i>Live Preview</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="refreshContactPreview()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div style="padding: 1.5rem; background: linear-gradient(to bottom, #fce4ec, #fff); border-radius: var(--border-radius-md);">
+                        <div id="contactPreview" style="font-family: 'Segoe UI', sans-serif;">
+                            <!-- Preview will be rendered here -->
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
@@ -1572,7 +1738,26 @@
             { id: 'about', page: 'About Us', image: '', title: 'Our Story', subtitle: 'Passion for freeze-dried goodness' },
             { id: 'contact', page: 'Contact Us', image: '', title: 'Get in Touch', subtitle: 'We\'d love to hear from you' }
         ];
-        
+
+        // Contact Page Content
+        let contactContent = JSON.parse(localStorage.getItem('freezyBiteContactContent')) || {
+            mainTitle: 'Main Message',
+            mainDescription: "We're not just about crunchy, colorful freeze-dried goodies — we're about making people smile. Got a flavor request? Want to know when your order will land? Or maybe you just want to say hi? We're all ears (and taste buds).",
+            reachTitle: 'Ways to Reach Us',
+            visitLabel: 'Visit Us',
+            address: 'Candy HQ, Cairo, Egypt',
+            phoneLabel: 'Call or WhatsApp',
+            phone: '+20 109 019 6133',
+            emailLabel: 'Email',
+            email: 'hello@FreezyBite.com',
+            socialLabel: 'Follow Us',
+            socialDescription: 'Snack updates, flavor drops, and behind-the-scenes fun!',
+            tiktok: 'https://tiktok.com/@freezybite',
+            instagram: 'https://instagram.com/freezybite',
+            facebook: 'https://facebook.com/freezybite',
+            whatsapp: 'https://wa.me/201090196133'
+        };
+
         // Temp storage for images
         let addMoodBackImageData = null;
         let editMoodBackImageData = null;
@@ -1603,6 +1788,7 @@
             localStorage.setItem('freezyBiteSnacks2', JSON.stringify(snacks));
             localStorage.setItem('freezyBiteFavorites2', JSON.stringify(favorites));
             localStorage.setItem('freezyBiteHeroes', JSON.stringify(heroImages));
+            localStorage.setItem('freezyBiteContactContent', JSON.stringify(contactContent));
         }
         
         // Update counts
@@ -1631,6 +1817,7 @@
             renderSnacks();
             renderFavorites();
             renderHeroes();
+            loadContactContent();
         }
         
         // ===== TESTIMONIALS =====
@@ -2234,6 +2421,111 @@
             h.subtitle = document.getElementById('editHeroSubtitle').value;
             if (editHeroImageData) h.image = editHeroImageData;
             saveAllData(); closeModal('editHeroModal'); renderHeroes(); showAlert('success', 'Hero image updated!');
+        }
+        
+        // ===== CONTACT PAGE CONTENT =====
+        function loadContactContent() {
+            // Load data into form fields
+            document.getElementById('contactMainTitle').value = contactContent.mainTitle || '';
+            document.getElementById('contactMainDescription').value = contactContent.mainDescription || '';
+            document.getElementById('contactReachTitle').value = contactContent.reachTitle || '';
+            document.getElementById('contactVisitLabel').value = contactContent.visitLabel || '';
+            document.getElementById('contactAddress').value = contactContent.address || '';
+            document.getElementById('contactPhoneLabel').value = contactContent.phoneLabel || '';
+            document.getElementById('contactPhone').value = contactContent.phone || '';
+            document.getElementById('contactEmailLabel').value = contactContent.emailLabel || '';
+            document.getElementById('contactEmail').value = contactContent.email || '';
+            document.getElementById('contactSocialLabel').value = contactContent.socialLabel || '';
+            document.getElementById('contactSocialDescription').value = contactContent.socialDescription || '';
+            document.getElementById('contactTiktok').value = contactContent.tiktok || '';
+            document.getElementById('contactInstagram').value = contactContent.instagram || '';
+            document.getElementById('contactFacebook').value = contactContent.facebook || '';
+            document.getElementById('contactWhatsapp').value = contactContent.whatsapp || '';
+            
+            // Render preview
+            refreshContactPreview();
+        }
+        
+        function saveContactContent() {
+            // Get values from form
+            contactContent.mainTitle = document.getElementById('contactMainTitle').value;
+            contactContent.mainDescription = document.getElementById('contactMainDescription').value;
+            contactContent.reachTitle = document.getElementById('contactReachTitle').value;
+            contactContent.visitLabel = document.getElementById('contactVisitLabel').value;
+            contactContent.address = document.getElementById('contactAddress').value;
+            contactContent.phoneLabel = document.getElementById('contactPhoneLabel').value;
+            contactContent.phone = document.getElementById('contactPhone').value;
+            contactContent.emailLabel = document.getElementById('contactEmailLabel').value;
+            contactContent.email = document.getElementById('contactEmail').value;
+            contactContent.socialLabel = document.getElementById('contactSocialLabel').value;
+            contactContent.socialDescription = document.getElementById('contactSocialDescription').value;
+            contactContent.tiktok = document.getElementById('contactTiktok').value;
+            contactContent.instagram = document.getElementById('contactInstagram').value;
+            contactContent.facebook = document.getElementById('contactFacebook').value;
+            contactContent.whatsapp = document.getElementById('contactWhatsapp').value;
+            
+            // Save to localStorage
+            saveAllData();
+            
+            // Refresh preview
+            refreshContactPreview();
+            
+            showAlert('success', 'Contact page content saved successfully!');
+        }
+        
+        function refreshContactPreview() {
+            const preview = document.getElementById('contactPreview');
+            if (!preview) return;
+            
+            const mainTitle = document.getElementById('contactMainTitle').value || 'Main Message';
+            const mainDescription = document.getElementById('contactMainDescription').value || 'Your description here...';
+            const reachTitle = document.getElementById('contactReachTitle').value || 'Ways to Reach Us';
+            const visitLabel = document.getElementById('contactVisitLabel').value || 'Visit Us';
+            const address = document.getElementById('contactAddress').value || 'Your address';
+            const phoneLabel = document.getElementById('contactPhoneLabel').value || 'Call or WhatsApp';
+            const phone = document.getElementById('contactPhone').value || 'Your phone';
+            const emailLabel = document.getElementById('contactEmailLabel').value || 'Email';
+            const email = document.getElementById('contactEmail').value || 'your@email.com';
+            const socialLabel = document.getElementById('contactSocialLabel').value || 'Follow Us';
+            const socialDescription = document.getElementById('contactSocialDescription').value || 'Social media description';
+            const tiktok = document.getElementById('contactTiktok').value;
+            const instagram = document.getElementById('contactInstagram').value;
+            const facebook = document.getElementById('contactFacebook').value;
+            
+            preview.innerHTML = `
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h2 style="color: #a31545; font-size: 1.75rem; margin-bottom: 1rem;">${mainTitle}</h2>
+                    <p style="color: #333; line-height: 1.6; max-width: 600px; margin: 0 auto;">${mainDescription}</p>
+                </div>
+                
+                <h3 style="color: #a31545; font-size: 1.25rem; text-align: center; margin-bottom: 1rem;">${reachTitle}</h3>
+                
+                <div style="background: rgba(255,255,255,0.7); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <strong style="color: #a31545;">${visitLabel}</strong><br>
+                        <span style="color: #333;">${address}</span>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong style="color: #a31545;">${phoneLabel}</strong><br>
+                        <span style="color: #333;">${phone}</span>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong style="color: #a31545;">${emailLabel}</strong><br>
+                        <span style="color: #333;">${email}</span>
+                    </div>
+                    <div>
+                        <strong style="color: #a31545;">${socialLabel}</strong><br>
+                        <span style="color: #333;">
+                            ${tiktok ? '<a href="' + tiktok + '" style="color: #a31545; text-decoration: underline;">TikTok</a>' : ''}
+                            ${tiktok && instagram ? ' · ' : ''}
+                            ${instagram ? '<a href="' + instagram + '" style="color: #a31545; text-decoration: underline;">Instagram</a>' : ''}
+                            ${(tiktok || instagram) && facebook ? ' · ' : ''}
+                            ${facebook ? '<a href="' + facebook + '" style="color: #a31545; text-decoration: underline;">Facebook</a>' : ''}
+                        </span><br>
+                        <small style="color: #666;">${socialDescription}</small>
+                    </div>
+                </div>
+            `;
         }
         
         // Publish

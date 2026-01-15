@@ -14,9 +14,32 @@ const pageAccess = {
     'users.html': 'users',
     'trash.html': 'trash',
     'settings.html': 'settings',
-    'offers.html': 'content',
+    'offers.html': 'offers',
     'my-account.html': 'my-account'  // Everyone has access to their own account
 };
+
+// Get users from localStorage (managed by Super Admin)
+function getManagedUsers() {
+    const usersStr = localStorage.getItem('freezyBiteUsers');
+    if (!usersStr) return null;
+    try {
+        return JSON.parse(usersStr);
+    } catch {
+        return null;
+    }
+}
+
+// Get user access permissions (checks managed users first)
+function getUserAccess(email) {
+    const managedUsers = getManagedUsers();
+    if (managedUsers) {
+        const managedUser = managedUsers.find(u => u.email.toLowerCase() === email.toLowerCase());
+        if (managedUser && managedUser.access) {
+            return managedUser.access;
+        }
+    }
+    return null;
+}
 
 // Get current user
 function getCurrentUser() {

@@ -184,6 +184,112 @@
             color: #ef4444;
         }
         
+        /* Permissions Modal Styles */
+        .permission-user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius-md);
+            margin-bottom: 1rem;
+        }
+        
+        .permission-user-info .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .permission-user-info .user-details .name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .permission-user-info .user-details .role {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .permission-quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius-md);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .permission-item:hover {
+            background: var(--bg-card);
+            border-color: var(--primary-light);
+        }
+        
+        .permission-item.active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+        
+        .permission-item .permission-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .permission-item.active .permission-icon {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .permission-item .permission-label {
+            flex: 1;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .permission-item .permission-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: transparent;
+            transition: all 0.2s;
+        }
+        
+        .permission-item.active .permission-check {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
         /* Mobile Responsive */
         @media (max-width: 768px) {
             .admin-profile-card {
@@ -698,6 +804,50 @@
         </div>
     </div>
     
+    <!-- Manage Permissions Modal -->
+    <div class="modal-overlay" id="permissionsModal">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-shield-alt" style="color: var(--primary); margin-right: 0.5rem;"></i>Manage Permissions</h2>
+                <button class="modal-close" onclick="closeModal('permissionsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- User Info -->
+                <div class="permission-user-info" id="permissionUserInfo">
+                    <!-- Filled by JS -->
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="permission-quick-actions">
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="selectAllPermissions()">
+                        <i class="fas fa-check-double"></i> Select All
+                    </button>
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="deselectAllPermissions()">
+                        <i class="fas fa-times"></i> Deselect All
+                    </button>
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="resetToDefaultPermissions()">
+                        <i class="fas fa-undo"></i> Reset to Role Default
+                    </button>
+                </div>
+                
+                <!-- Permissions Grid -->
+                <div class="permissions-grid" id="permissionsGrid">
+                    <!-- Filled by JS -->
+                </div>
+                
+                <input type="hidden" id="permissionUserId">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('permissionsModal')">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="savePermissions()">
+                    <i class="fas fa-save"></i> Save Permissions
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="scripts/auth.js"></script>
     <script src="scripts/dashboard.js"></script>
@@ -713,8 +863,33 @@
             avatar: 'https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff'
         };
         
-        // Users data
-        let users = [
+        // All available pages/permissions
+        const allPages = [
+            { key: 'overview', label: 'Overview', icon: 'fas fa-home' },
+            { key: 'content', label: 'Website Content', icon: 'fas fa-edit' },
+            { key: 'products', label: 'Products', icon: 'fas fa-box' },
+            { key: 'orders', label: 'Orders', icon: 'fas fa-shopping-cart' },
+            { key: 'customers', label: 'Customers', icon: 'fas fa-users' },
+            { key: 'messages', label: 'Messages', icon: 'fas fa-envelope' },
+            { key: 'analytics', label: 'Analytics', icon: 'fas fa-chart-line' },
+            { key: 'inventory', label: 'Inventory', icon: 'fas fa-warehouse' },
+            { key: 'offers', label: 'Offers', icon: 'fas fa-tags' },
+            { key: 'employees', label: 'Employees', icon: 'fas fa-id-badge' },
+            { key: 'users', label: 'Users', icon: 'fas fa-user-shield' },
+            { key: 'settings', label: 'Settings', icon: 'fas fa-cog' },
+            { key: 'trash', label: 'Trash', icon: 'fas fa-trash' }
+        ];
+
+        // Default access by role
+        const defaultAccessByRole = {
+            'super-admin': ['all'],
+            'admin': ['overview', 'content', 'products', 'orders', 'customers', 'messages', 'analytics', 'inventory', 'offers', 'employees', 'users', 'trash', 'settings'],
+            'manager': ['overview', 'content', 'products', 'orders', 'customers', 'messages', 'analytics', 'inventory', 'offers', 'trash'],
+            'staff': ['products', 'orders', 'customers', 'inventory', 'messages', 'trash']
+        };
+
+        // Users data - load from localStorage or use defaults
+        let users = JSON.parse(localStorage.getItem('freezyBiteUsers')) || [
             {
                 id: 1,
                 name: 'Admin User',
@@ -722,7 +897,8 @@
                 phone: '+20 109 396 1545',
                 role: 'admin',
                 status: 'active',
-                avatar: null, // null means use default generated avatar
+                avatar: null,
+                access: ['overview', 'content', 'products', 'orders', 'customers', 'messages', 'analytics', 'inventory', 'offers', 'employees', 'users', 'trash', 'settings'],
                 createdAt: '2024-01-01',
                 lastLogin: '2024-01-14'
             },
@@ -734,6 +910,7 @@
                 role: 'manager',
                 status: 'active',
                 avatar: null,
+                access: ['overview', 'content', 'products', 'orders', 'customers', 'messages', 'analytics', 'inventory', 'offers', 'trash'],
                 createdAt: '2024-01-05',
                 lastLogin: '2024-01-13'
             },
@@ -745,6 +922,7 @@
                 role: 'staff',
                 status: 'active',
                 avatar: null,
+                access: ['products', 'orders', 'customers', 'inventory', 'messages', 'trash'],
                 createdAt: '2024-01-08',
                 lastLogin: '2024-01-14'
             },
@@ -756,6 +934,7 @@
                 role: 'admin',
                 status: 'active',
                 avatar: null,
+                access: ['overview', 'content', 'products', 'orders', 'customers', 'messages', 'analytics', 'inventory', 'offers', 'employees', 'users', 'trash', 'settings'],
                 createdAt: '2024-01-10',
                 lastLogin: '2024-01-12'
             },
@@ -767,6 +946,7 @@
                 role: 'staff',
                 status: 'inactive',
                 avatar: null,
+                access: ['products', 'orders', 'customers', 'inventory', 'messages', 'trash'],
                 createdAt: '2024-01-03',
                 lastLogin: '2024-01-08'
             }
@@ -845,6 +1025,11 @@
                                 <button class="btn btn-sm btn-secondary" onclick="editUser(${user.id})" title="Edit">
                                     <i class="fas fa-edit"></i>
                                 </button>
+                                ${!isCurrentAdmin && isSuperAdmin() ? `
+                                <button class="btn btn-sm btn-primary" onclick="openPermissionsModal(${user.id})" title="Manage Permissions">
+                                    <i class="fas fa-shield-alt"></i>
+                                </button>
+                                ` : ''}
                                 ${!isCurrentAdmin ? `
                                 <button class="btn btn-sm btn-danger" onclick="deleteUser(${user.id})" title="Delete">
                                     <i class="fas fa-trash"></i>
@@ -1182,6 +1367,151 @@
             
             closeModal('changePasswordModal');
             showAlert('success', 'Password changed successfully!');
+        }
+        
+        // ===== PERMISSION MANAGEMENT =====
+        
+        // Check if current user is Super Admin
+        function isSuperAdmin() {
+            const currentUser = JSON.parse(localStorage.getItem('freezyBiteCurrentUser'));
+            return currentUser && (currentUser.isOwner || currentUser.role === 'Super Admin');
+        }
+        
+        // Save users to localStorage
+        function saveUsers() {
+            localStorage.setItem('freezyBiteUsers', JSON.stringify(users));
+        }
+        
+        // Open permissions modal
+        function openPermissionsModal(userId) {
+            if (!isSuperAdmin()) {
+                showAlert('error', 'Only Super Admin can manage permissions!');
+                return;
+            }
+            
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            // Set user ID
+            document.getElementById('permissionUserId').value = userId;
+            
+            // Render user info
+            const defaultAvatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=${user.role === 'admin' ? '6366f1' : user.role === 'manager' ? '10b981' : 'f59e0b'}&color=fff`;
+            const avatarUrl = user.avatar || defaultAvatarUrl;
+            
+            document.getElementById('permissionUserInfo').innerHTML = `
+                <img src="${avatarUrl}" alt="${user.name}" class="user-avatar">
+                <div class="user-details">
+                    <div class="name">${user.name}</div>
+                    <div class="role">${user.role.charAt(0).toUpperCase() + user.role.slice(1)} • ${user.email}</div>
+                </div>
+            `;
+            
+            // Render permissions grid
+            renderPermissionsGrid(user);
+            
+            openModal('permissionsModal');
+        }
+        
+        // Render permissions grid
+        function renderPermissionsGrid(user) {
+            const container = document.getElementById('permissionsGrid');
+            const userAccess = user.access || [];
+            
+            container.innerHTML = allPages.map(page => {
+                const hasAccess = userAccess.includes(page.key);
+                return `
+                    <div class="permission-item ${hasAccess ? 'active' : ''}" onclick="togglePermission('${page.key}', this)">
+                        <div class="permission-icon">
+                            <i class="${page.icon}"></i>
+                        </div>
+                        <span class="permission-label">${page.label}</span>
+                        <div class="permission-check">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Toggle permission
+        function togglePermission(key, element) {
+            element.classList.toggle('active');
+        }
+        
+        // Select all permissions
+        function selectAllPermissions() {
+            document.querySelectorAll('.permission-item').forEach(item => {
+                item.classList.add('active');
+            });
+        }
+        
+        // Deselect all permissions
+        function deselectAllPermissions() {
+            document.querySelectorAll('.permission-item').forEach(item => {
+                item.classList.remove('active');
+            });
+        }
+        
+        // Reset to default permissions based on role
+        function resetToDefaultPermissions() {
+            const userId = parseInt(document.getElementById('permissionUserId').value);
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            const defaultAccess = defaultAccessByRole[user.role] || defaultAccessByRole['staff'];
+            
+            document.querySelectorAll('.permission-item').forEach(item => {
+                const key = item.querySelector('.permission-label').textContent;
+                const page = allPages.find(p => p.label === key);
+                if (page && defaultAccess.includes(page.key)) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            showAlert('info', 'Permissions reset to role defaults');
+        }
+        
+        // Save permissions
+        function savePermissions() {
+            const userId = parseInt(document.getElementById('permissionUserId').value);
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            // Collect selected permissions
+            const selectedPermissions = [];
+            document.querySelectorAll('.permission-item.active').forEach(item => {
+                const label = item.querySelector('.permission-label').textContent;
+                const page = allPages.find(p => p.label === label);
+                if (page) {
+                    selectedPermissions.push(page.key);
+                }
+            });
+            
+            // Update user access
+            user.access = selectedPermissions;
+            
+            // Save to localStorage
+            saveUsers();
+            
+            // Also update in registered users if they're logged in with this user
+            updateRegisteredUserAccess(user);
+            
+            closeModal('permissionsModal');
+            renderUsersTable(document.getElementById('roleFilter').value);
+            showAlert('success', `Permissions updated for ${user.name}!`);
+        }
+        
+        // Update registered user access (for login sync)
+        function updateRegisteredUserAccess(user) {
+            // Check if this user is currently logged in
+            const currentUser = JSON.parse(localStorage.getItem('freezyBiteCurrentUser'));
+            if (currentUser && currentUser.email === user.email) {
+                currentUser.access = user.access;
+                localStorage.setItem('freezyBiteCurrentUser', JSON.stringify(currentUser));
+            }
         }
     </script>
 </body>
