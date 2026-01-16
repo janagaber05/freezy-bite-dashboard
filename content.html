@@ -535,7 +535,98 @@
             background: #fce7f3;
             color: #db2777;
         }
+
+        /* Categories Management */
+        .categories-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
         
+        .category-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+        
+        .category-tag:hover {
+            border-color: var(--primary-light);
+            background: var(--bg-card);
+        }
+        
+        .category-tag.fruits {
+            border-color: #bbf7d0;
+            background: #f0fdf4;
+        }
+        
+        .category-tag.fruits:hover {
+            border-color: #22c55e;
+        }
+        
+        .category-tag.candy {
+            border-color: #fbcfe8;
+            background: #fdf2f8;
+        }
+        
+        .category-tag.candy:hover {
+            border-color: #ec4899;
+        }
+        
+        .category-tag .category-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+        
+        .category-tag.fruits .category-icon {
+            background: #22c55e;
+            color: white;
+        }
+        
+        .category-tag.candy .category-icon {
+            background: #ec4899;
+            color: white;
+        }
+        
+        .category-tag .delete-category {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            transition: all 0.2s;
+            margin-left: 0.25rem;
+        }
+        
+        .category-tag .delete-category:hover {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .category-empty {
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
         .favorite-content {
             padding: 1.25rem;
         }
@@ -819,6 +910,9 @@
                 <button class="content-tab" onclick="switchContentTab('contact')">
                     <i class="fas fa-address-card"></i> Contact Page
                 </button>
+                <button class="content-tab" onclick="switchContentTab('categories')">
+                    <i class="fas fa-folder-open"></i> Categories
+                </button>
             </div>
             
             <!-- Testimonials Section -->
@@ -1082,6 +1176,71 @@
                     <div style="padding: 1.5rem; background: linear-gradient(to bottom, #fce4ec, #fff); border-radius: var(--border-radius-md);">
                         <div id="contactPreview" style="font-family: 'Segoe UI', sans-serif;">
                             <!-- Preview will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Categories Section -->
+            <div class="content-section" id="categoriesSection">
+                <div class="data-card" style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3 style="margin-bottom: 0.25rem;"><i class="fas fa-folder-open" style="color: var(--primary); margin-right: 0.5rem;"></i>Product Categories</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">Manage categories for your products. Changes apply across the dashboard and website.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fruit Categories -->
+                <div class="data-card" style="margin-bottom: 1.5rem;">
+                    <div class="data-card-header">
+                        <h3 class="data-card-title"><i class="fas fa-apple-alt" style="color: #16a34a; margin-right: 0.5rem;"></i>Fruit Categories</h3>
+                        <button class="btn btn-sm btn-primary" onclick="openAddCategoryModal('fruits')">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                    </div>
+                    <div style="padding: 1rem;">
+                        <div class="categories-list" id="fruitCategoriesList">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Candy Categories -->
+                <div class="data-card" style="margin-bottom: 1.5rem;">
+                    <div class="data-card-header">
+                        <h3 class="data-card-title"><i class="fas fa-candy-cane" style="color: #db2777; margin-right: 0.5rem;"></i>Candy Categories</h3>
+                        <button class="btn btn-sm btn-primary" onclick="openAddCategoryModal('candy')">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                    </div>
+                    <div style="padding: 1rem;">
+                        <div class="categories-list" id="candyCategoriesList">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category Usage Info -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h3 class="data-card-title"><i class="fas fa-info-circle" style="color: var(--info); margin-right: 0.5rem;"></i>How Categories Work</h3>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                            <div style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--border-radius-md);">
+                                <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);"><i class="fas fa-box" style="color: var(--primary); margin-right: 0.5rem;"></i>Products</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary);">Categories are used to organize products and filter them in the Products page.</p>
+                            </div>
+                            <div style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--border-radius-md);">
+                                <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);"><i class="fas fa-star" style="color: var(--warning); margin-right: 0.5rem;"></i>Customer Favorites</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary);">Categories help showcase products on the Fruits and Candy pages of your website.</p>
+                            </div>
+                            <div style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--border-radius-md);">
+                                <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);"><i class="fas fa-globe" style="color: var(--success); margin-right: 0.5rem;"></i>Website</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary);">Categories appear on your public website for customers to browse products.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1503,22 +1662,7 @@
                     <div class="form-group">
                         <label class="form-label">Category <span class="required">*</span></label>
                         <select class="form-select" id="favoriteCategory" required>
-                            <optgroup label="🍓 Fruits">
-                                <option value="Summer">Summer</option>
-                                <option value="Tropical">Tropical</option>
-                                <option value="Winter">Winter</option>
-                                <option value="Fall">Fall</option>
-                                <option value="Mixed Packs">Mixed Packs</option>
-                                <option value="Veggies">Veggies</option>
-                            </optgroup>
-                            <optgroup label="🍬 Candy">
-                                <option value="Candies">Candies</option>
-                                <option value="Chocolate">Chocolate</option>
-                                <option value="Nuts">Nuts</option>
-                                <option value="Marshmallow">Marshmallow</option>
-                                <option value="Ice Cream">Ice Cream</option>
-                                <option value="Lollipop">Lollipop</option>
-                            </optgroup>
+                            <!-- Populated by JavaScript -->
                         </select>
                     </div>
                     <div class="form-row">
@@ -1578,22 +1722,7 @@
                     <div class="form-group">
                         <label class="form-label">Category <span class="required">*</span></label>
                         <select class="form-select" id="editFavoriteCategory" required>
-                            <optgroup label="🍓 Fruits">
-                                <option value="Summer">Summer</option>
-                                <option value="Tropical">Tropical</option>
-                                <option value="Winter">Winter</option>
-                                <option value="Fall">Fall</option>
-                                <option value="Mixed Packs">Mixed Packs</option>
-                                <option value="Veggies">Veggies</option>
-                            </optgroup>
-                            <optgroup label="🍬 Candy">
-                                <option value="Candies">Candies</option>
-                                <option value="Chocolate">Chocolate</option>
-                                <option value="Nuts">Nuts</option>
-                                <option value="Marshmallow">Marshmallow</option>
-                                <option value="Ice Cream">Ice Cream</option>
-                                <option value="Lollipop">Lollipop</option>
-                            </optgroup>
+                            <!-- Populated by JavaScript -->
                         </select>
                     </div>
                     <div class="form-row">
@@ -1682,6 +1811,48 @@
         </div>
     </div>
     
+    <!-- Add Category Modal -->
+    <div class="modal-overlay" id="addCategoryModal">
+        <div class="modal" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-folder-plus" style="color: var(--primary); margin-right: 0.5rem;"></i>Add Category</h2>
+                <button class="modal-close" onclick="closeModal('addCategoryModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="addCategoryForm" onsubmit="addCategory(event)">
+                <input type="hidden" id="addCategoryType">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Category Type</label>
+                        <input type="text" class="form-input" id="addCategoryTypeDisplay" readonly style="background: var(--bg-secondary);">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category Name <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="addCategoryName" placeholder="e.g., Berries, Gummies" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Icon (optional)</label>
+                        <select class="form-select" id="addCategoryIcon">
+                            <option value="fas fa-tag">Default Tag</option>
+                            <option value="fas fa-apple-alt">Apple</option>
+                            <option value="fas fa-lemon">Lemon</option>
+                            <option value="fas fa-seedling">Seedling</option>
+                            <option value="fas fa-leaf">Leaf</option>
+                            <option value="fas fa-candy-cane">Candy Cane</option>
+                            <option value="fas fa-cookie">Cookie</option>
+                            <option value="fas fa-ice-cream">Ice Cream</option>
+                            <option value="fas fa-birthday-cake">Cake</option>
+                            <option value="fas fa-star">Star</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addCategoryModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="scripts/auth.js"></script>
     <script src="scripts/dashboard.js"></script>
@@ -1727,9 +1898,33 @@
             { id: 10, name: 'Almond Clusters', category: 'Nuts', price: 130, rating: 4, reviewCount: 67, image: '', status: 'active' }
         ];
         
-        // Category type mapping
-        const fruitCategories = ['Summer', 'Tropical', 'Winter', 'Fall', 'Mixed Packs', 'Veggies'];
-        const candyCategories = ['Candies', 'Chocolate', 'Nuts', 'Marshmallow', 'Ice Cream', 'Lollipop'];
+        // Category type mapping - load from localStorage or use defaults
+        let fruitCategories = JSON.parse(localStorage.getItem('freezyBiteFruitCategories')) || [
+            { name: 'Summer', icon: 'fas fa-sun' },
+            { name: 'Tropical', icon: 'fas fa-leaf' },
+            { name: 'Winter', icon: 'fas fa-snowflake' },
+            { name: 'Fall', icon: 'fas fa-leaf' },
+            { name: 'Mixed Packs', icon: 'fas fa-box' },
+            { name: 'Veggies', icon: 'fas fa-seedling' }
+        ];
+        
+        let candyCategories = JSON.parse(localStorage.getItem('freezyBiteCandyCategories')) || [
+            { name: 'Candies', icon: 'fas fa-candy-cane' },
+            { name: 'Chocolate', icon: 'fas fa-cookie' },
+            { name: 'Nuts', icon: 'fas fa-seedling' },
+            { name: 'Marshmallow', icon: 'fas fa-cloud' },
+            { name: 'Ice Cream', icon: 'fas fa-ice-cream' },
+            { name: 'Lollipop', icon: 'fas fa-lollipop' }
+        ];
+        
+        // Helper to get category names array
+        function getFruitCategoryNames() {
+            return fruitCategories.map(c => typeof c === 'string' ? c : c.name);
+        }
+        
+        function getCandyCategoryNames() {
+            return candyCategories.map(c => typeof c === 'string' ? c : c.name);
+        }
         
         let heroImages = JSON.parse(localStorage.getItem('freezyBiteHeroes')) || [
             { id: 'fruits', page: 'Fruits Page', image: '', title: 'Fresh Freeze-Dried Fruits', subtitle: 'Nature\'s candy, perfected' },
@@ -1818,6 +2013,7 @@
             renderFavorites();
             renderHeroes();
             loadContactContent();
+            renderCategories();
         }
         
         // ===== TESTIMONIALS =====
@@ -2221,8 +2417,8 @@
         
         // ===== CUSTOMER FAVORITES =====
         function getCategoryType(category) {
-            if (fruitCategories.includes(category)) return 'fruits';
-            if (candyCategories.includes(category)) return 'candy';
+            if (getFruitCategoryNames().includes(category)) return 'fruits';
+            if (getCandyCategoryNames().includes(category)) return 'candy';
             return 'other';
         }
         
@@ -2233,9 +2429,9 @@
             if (currentFavoriteFilter === 'all') {
                 filtered = favorites;
             } else if (currentFavoriteFilter === 'fruits') {
-                filtered = favorites.filter(f => fruitCategories.includes(f.category));
+                filtered = favorites.filter(f => getFruitCategoryNames().includes(f.category));
             } else if (currentFavoriteFilter === 'candy') {
-                filtered = favorites.filter(f => candyCategories.includes(f.category));
+                filtered = favorites.filter(f => getCandyCategoryNames().includes(f.category));
             } else {
                 filtered = favorites.filter(f => f.category === currentFavoriteFilter);
             }
@@ -2526,6 +2722,161 @@
                     </div>
                 </div>
             `;
+        }
+        
+        // ===== CATEGORIES MANAGEMENT =====
+        function saveCategories() {
+            localStorage.setItem('freezyBiteFruitCategories', JSON.stringify(fruitCategories));
+            localStorage.setItem('freezyBiteCandyCategories', JSON.stringify(candyCategories));
+        }
+        
+        function renderCategories() {
+            renderFruitCategories();
+            renderCandyCategories();
+            updateCategoryDropdowns();
+        }
+        
+        function renderFruitCategories() {
+            const container = document.getElementById('fruitCategoriesList');
+            if (!container) return;
+            
+            if (fruitCategories.length === 0) {
+                container.innerHTML = '<div class="category-empty"><i class="fas fa-folder-open"></i><p>No fruit categories yet</p></div>';
+                return;
+            }
+            
+            container.innerHTML = fruitCategories.map((cat, index) => {
+                const name = typeof cat === 'string' ? cat : cat.name;
+                const icon = typeof cat === 'string' ? 'fas fa-tag' : (cat.icon || 'fas fa-tag');
+                return `
+                    <div class="category-tag fruits">
+                        <span class="category-icon"><i class="${icon}"></i></span>
+                        <span>${name}</span>
+                        <button class="delete-category" onclick="deleteCategory('fruits', ${index})" title="Delete">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function renderCandyCategories() {
+            const container = document.getElementById('candyCategoriesList');
+            if (!container) return;
+            
+            if (candyCategories.length === 0) {
+                container.innerHTML = '<div class="category-empty"><i class="fas fa-folder-open"></i><p>No candy categories yet</p></div>';
+                return;
+            }
+            
+            container.innerHTML = candyCategories.map((cat, index) => {
+                const name = typeof cat === 'string' ? cat : cat.name;
+                const icon = typeof cat === 'string' ? 'fas fa-tag' : (cat.icon || 'fas fa-tag');
+                return `
+                    <div class="category-tag candy">
+                        <span class="category-icon"><i class="${icon}"></i></span>
+                        <span>${name}</span>
+                        <button class="delete-category" onclick="deleteCategory('candy', ${index})" title="Delete">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function openAddCategoryModal(type) {
+            document.getElementById('addCategoryForm').reset();
+            document.getElementById('addCategoryType').value = type;
+            document.getElementById('addCategoryTypeDisplay').value = type === 'fruits' ? '🍓 Fruit Category' : '🍬 Candy Category';
+            openModal('addCategoryModal');
+        }
+        
+        function addCategory(event) {
+            event.preventDefault();
+            
+            const type = document.getElementById('addCategoryType').value;
+            const name = document.getElementById('addCategoryName').value.trim();
+            const icon = document.getElementById('addCategoryIcon').value;
+            
+            if (!name) {
+                showAlert('error', 'Please enter a category name');
+                return;
+            }
+            
+            // Check if category already exists
+            const existingNames = type === 'fruits' ? getFruitCategoryNames() : getCandyCategoryNames();
+            if (existingNames.includes(name)) {
+                showAlert('error', 'This category already exists!');
+                return;
+            }
+            
+            const newCategory = { name: name, icon: icon };
+            
+            if (type === 'fruits') {
+                fruitCategories.push(newCategory);
+            } else {
+                candyCategories.push(newCategory);
+            }
+            
+            saveCategories();
+            renderCategories();
+            closeModal('addCategoryModal');
+            showAlert('success', `Category "${name}" added successfully!`);
+        }
+        
+        function deleteCategory(type, index) {
+            const categories = type === 'fruits' ? fruitCategories : candyCategories;
+            const categoryName = typeof categories[index] === 'string' ? categories[index] : categories[index].name;
+            
+            if (!confirm(`Delete category "${categoryName}"? Products using this category will need to be reassigned.`)) {
+                return;
+            }
+            
+            if (type === 'fruits') {
+                fruitCategories.splice(index, 1);
+            } else {
+                candyCategories.splice(index, 1);
+            }
+            
+            saveCategories();
+            renderCategories();
+            showAlert('success', `Category "${categoryName}" deleted!`);
+        }
+        
+        function updateCategoryDropdowns() {
+            // Update favorite category dropdown (add form)
+            const favCatSelect = document.getElementById('favoriteCategory');
+            if (favCatSelect) {
+                favCatSelect.innerHTML = generateCategoryOptions();
+            }
+            
+            // Update favorite category dropdown (edit form)
+            const editFavCatSelect = document.getElementById('editFavoriteCategory');
+            if (editFavCatSelect) {
+                editFavCatSelect.innerHTML = generateCategoryOptions();
+            }
+        }
+        
+        function generateCategoryOptions() {
+            let html = '';
+            
+            // Fruit categories
+            html += '<optgroup label="🍓 Fruits">';
+            fruitCategories.forEach(cat => {
+                const name = typeof cat === 'string' ? cat : cat.name;
+                html += `<option value="${name}">${name}</option>`;
+            });
+            html += '</optgroup>';
+            
+            // Candy categories
+            html += '<optgroup label="🍬 Candy">';
+            candyCategories.forEach(cat => {
+                const name = typeof cat === 'string' ? cat : cat.name;
+                html += `<option value="${name}">${name}</option>`;
+            });
+            html += '</optgroup>';
+            
+            return html;
         }
         
         // Publish

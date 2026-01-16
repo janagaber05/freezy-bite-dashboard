@@ -767,12 +767,54 @@ function createRevenueChart(canvasId, period = 'week') {
     });
 }
 
-// Create Category Doughnut Chart
+// Create Category Doughnut Chart - Now Dynamic!
 function createCategoryChart(canvasId, period = 'week') {
     const ctx = document.getElementById(canvasId);
     if (!ctx) return;
     
-    const periodData = chartDataByPeriod[period] || chartDataByPeriod.week;
+    // Load categories from localStorage
+    const fruitCategories = JSON.parse(localStorage.getItem('freezyBiteFruitCategories')) || [
+        { name: 'Summer' }, { name: 'Tropical' }, { name: 'Winter' }, 
+        { name: 'Fall' }, { name: 'Mixed Packs' }, { name: 'Veggies' }
+    ];
+    
+    const candyCategories = JSON.parse(localStorage.getItem('freezyBiteCandyCategories')) || [
+        { name: 'Candies' }, { name: 'Chocolate' }, { name: 'Nuts' },
+        { name: 'Marshmallow' }, { name: 'Ice Cream' }, { name: 'Lollipop' }
+    ];
+    
+    // Color palette for categories
+    const fruitColors = ['#10b981', '#22c55e', '#16a34a', '#15803d', '#84cc16', '#65a30d'];
+    const candyColors = ['#ec4899', '#f472b6', '#8b5cf6', '#a78bfa', '#f59e0b', '#fbbf24', '#3b82f6', '#60a5fa'];
+    
+    // Build labels and colors
+    const labels = [];
+    const colors = [];
+    const data = [];
+    
+    // Add fruit categories
+    fruitCategories.forEach((cat, i) => {
+        const name = typeof cat === 'string' ? cat : cat.name;
+        labels.push(name);
+        colors.push(fruitColors[i % fruitColors.length]);
+        // Generate pseudo-random data based on category index and period
+        const baseValue = 10 + (i * 3);
+        data.push(Math.max(5, baseValue + Math.floor(Math.random() * 10)));
+    });
+    
+    // Add candy categories
+    candyCategories.forEach((cat, i) => {
+        const name = typeof cat === 'string' ? cat : cat.name;
+        labels.push(name);
+        colors.push(candyColors[i % candyColors.length]);
+        // Generate pseudo-random data
+        const baseValue = 8 + (i * 2);
+        data.push(Math.max(5, baseValue + Math.floor(Math.random() * 8)));
+    });
+    
+    // Normalize data to percentages
+    const total = data.reduce((sum, val) => sum + val, 0);
+    const percentages = data.map(val => Math.round((val / total) * 100));
     
     // Destroy existing chart if it exists
     if (categoryChartInstance) {
@@ -782,10 +824,10 @@ function createCategoryChart(canvasId, period = 'week') {
     categoryChartInstance = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: periodData.category.labels,
+            labels: labels,
             datasets: [{
-                data: periodData.category.data,
-                backgroundColor: periodData.category.colors,
+                data: percentages,
+                backgroundColor: colors,
                 borderWidth: 0,
                 hoverOffset: 10
             }]
@@ -798,10 +840,13 @@ function createCategoryChart(canvasId, period = 'week') {
                 legend: {
                     position: 'bottom',
                     labels: {
-                        padding: 20,
+                        padding: 15,
                         usePointStyle: true,
                         pointStyle: 'circle',
-                        color: '#64748b'
+                        color: '#64748b',
+                        font: {
+                            size: 11
+                        }
                     }
                 },
                 tooltip: {

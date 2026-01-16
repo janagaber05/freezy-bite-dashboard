@@ -414,6 +414,58 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="scripts/auth.js"></script>
     <script src="scripts/dashboard.js"></script>
+    <script>
+        // Load dynamic categories from localStorage
+        function loadDynamicCategories() {
+            const fruitCategories = JSON.parse(localStorage.getItem('freezyBiteFruitCategories')) || [
+                { name: 'Summer' }, { name: 'Tropical' }, { name: 'Winter' }, 
+                { name: 'Fall' }, { name: 'Mixed Packs' }, { name: 'Veggies' }
+            ];
+            
+            const candyCategories = JSON.parse(localStorage.getItem('freezyBiteCandyCategories')) || [
+                { name: 'Candies' }, { name: 'Chocolate' }, { name: 'Nuts' },
+                { name: 'Marshmallow' }, { name: 'Ice Cream' }, { name: 'Lollipop' }
+            ];
+            
+            // Generate options HTML
+            let optionsHtml = '<option value="">Select Category</option>';
+            let filterOptionsHtml = '<option value="all">All Categories</option>';
+            
+            // Fruits
+            optionsHtml += '<optgroup label="🍓 Fruits">';
+            filterOptionsHtml += '<optgroup label="🍓 Fruits">';
+            fruitCategories.forEach(cat => {
+                const name = typeof cat === 'string' ? cat : cat.name;
+                optionsHtml += `<option value="${name}">${name}</option>`;
+                filterOptionsHtml += `<option value="${name}">${name}</option>`;
+            });
+            optionsHtml += '</optgroup>';
+            filterOptionsHtml += '</optgroup>';
+            
+            // Candy
+            optionsHtml += '<optgroup label="🍬 Candy">';
+            filterOptionsHtml += '<optgroup label="🍬 Candy">';
+            candyCategories.forEach(cat => {
+                const name = typeof cat === 'string' ? cat : cat.name;
+                optionsHtml += `<option value="${name}">${name}</option>`;
+                filterOptionsHtml += `<option value="${name}">${name}</option>`;
+            });
+            optionsHtml += '</optgroup>';
+            filterOptionsHtml += '</optgroup>';
+            
+            // Update dropdowns
+            const addCategorySelect = document.getElementById('addProductCategory');
+            const editCategorySelect = document.getElementById('editProductCategory');
+            const categoryFilterSelect = document.getElementById('categoryFilter');
+            
+            if (addCategorySelect) addCategorySelect.innerHTML = optionsHtml;
+            if (editCategorySelect) editCategorySelect.innerHTML = optionsHtml;
+            if (categoryFilterSelect) categoryFilterSelect.innerHTML = filterOptionsHtml;
+        }
+        
+        // Load categories when page loads
+        document.addEventListener('DOMContentLoaded', loadDynamicCategories);
+    </script>
 </body>
 </html>
 
